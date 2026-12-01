@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->string('site_name')->default('SolarTech Services');
+            $table->string('site_name')->default('Demo Company');
             $table->string('logo_path')->nullable();
             $table->string('favicon_path')->nullable();
             $table->string('meta_title')->nullable();
