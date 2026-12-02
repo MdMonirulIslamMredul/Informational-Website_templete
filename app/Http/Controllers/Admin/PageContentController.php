@@ -14,7 +14,7 @@ class PageContentController extends Controller
     {
         return view('admin.page-content.edit', [
             'setting' => Setting::firstOrCreate([], [
-                'site_name' => 'SolarTech Services',
+                'site_name' => 'Demo Company',
             ]),
         ]);
     }

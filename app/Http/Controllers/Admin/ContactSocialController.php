@@ -14,7 +14,7 @@ class ContactSocialController extends Controller
     {
         return view('admin.contact-social.edit', [
             'setting' => Setting::firstOrCreate([], [
-                'site_name' => 'SolarTech Services',
+                'site_name' => 'Demo Company',
             ]),
         ]);
     }
