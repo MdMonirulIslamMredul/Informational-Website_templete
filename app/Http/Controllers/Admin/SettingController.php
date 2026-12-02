@@ -15,7 +15,7 @@ class SettingController extends Controller
     {
         return view('admin.settings.edit', [
             'setting' => Setting::firstOrCreate([], [
-                'site_name' => 'SolarTech Services',
+                'site_name' => 'Demo Company',
                 'primary_color' => '#0d6efd',
                 'secondary_color' => '#6c757d',
                 'accent_color' => '#f39c12',
