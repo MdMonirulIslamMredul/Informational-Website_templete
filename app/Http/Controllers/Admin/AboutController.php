@@ -19,7 +19,7 @@ class AboutController extends Controller
                 'title' => 'About Us',
             ]),
             'setting' => Setting::firstOrCreate([], [
-                'site_name' => 'SolarTech Services',
+                'site_name' => 'Demo Company',
             ]),
         ]);
     }
