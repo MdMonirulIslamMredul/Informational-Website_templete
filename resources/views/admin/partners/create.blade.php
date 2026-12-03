@@ -24,7 +24,7 @@
                                 <label for="name" class="form-label fw-semibold text-dark">Partner / Company Name <span class="text-danger">*</span></label>
                                 <input type="text" id="name" name="name"
                                     class="form-control @error('name') is-invalid @enderror"
-                                    value="{{ old('name') }}" placeholder="e.g. SMA Solar, Tesla Energy, Siemens" required>
+                                    value="{{ old('name') }}" placeholder="e.g. Microsoft, Google Cloud, AWS" required>
                                 @error('name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

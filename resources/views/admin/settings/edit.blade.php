@@ -37,7 +37,7 @@
                             <button type="button" class="btn btn-sm btn-outline-dark"
                                 data-theme-preset="dark">Dark</button>
                             <button type="button" class="btn btn-sm btn-outline-success"
-                                data-theme-preset="solar">Solar</button>
+                                data-theme-preset="emerald">Emerald</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="resetThemeColors">Reset
                                 Defaults</button>
                         </div>
@@ -162,7 +162,7 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold text-dark">CTA Title</label>
-                            <input class="form-control" name="cta_title" value="{{ old('cta_title', $setting->cta_title) }}" placeholder="e.g. Ready to switch to solar?">
+                            <input class="form-control" name="cta_title" value="{{ old('cta_title', $setting->cta_title) }}" placeholder="e.g. Ready to transform your business?">
                         </div>
                         <div class="col-md-3">
                             <label class="form-label fw-semibold text-dark">CTA Button Text</label>
@@ -315,7 +315,7 @@
                             textColor: '#f8fafc',
                             bgColor: '#0f172a',
                         },
-                        solar: {
+                        emerald: {
                             primaryColor: '#0f766e',
                             secondaryColor: '#64748b',
                             accentColor: '#f59e0b',
