@@ -14,8 +14,8 @@ class SampleContactSeeder extends Seeder
                 'name' => 'Sarah Jenkins',
                 'email' => 'sarah.jenkins@example.com',
                 'phone' => '+1 (555) 234-5678',
-                'subject' => 'Residential Solar Panel Installation Quote',
-                'message' => "Hello Enerix team,\n\nI am interested in getting a 10kW rooftop solar system installed on my home in Springfield. Could you please provide an estimated quote and information on available tax credits?\n\nThank you,\nSarah",
+                'subject' => 'Corporate Strategy Consultation Inquiry',
+                'message' => "Hello Demo Company team,\n\nI am interested in scheduling an executive consultation regarding digital workflow modernization and business process optimization for our growing team. Could you please share your service packages and timeline?\n\nThank you,\nSarah",
                 'read_at' => null, // Unread
                 'is_connected' => false,
                 'connected_at' => null,
@@ -26,8 +26,8 @@ class SampleContactSeeder extends Seeder
                 'name' => 'Michael Chen',
                 'email' => 'mchen@enterprise-logistics.com',
                 'phone' => '+1 (555) 987-6543',
-                'subject' => 'Commercial Energy Storage Solutions',
-                'message' => "Hi there,\n\nWe operate a warehouse facility and are looking to integrate battery storage with our existing renewable setup to manage peak demand charges. We'd like to schedule an engineering consultation.\n\nBest regards,\nMichael Chen\nOperations Director",
+                'subject' => 'Enterprise Cloud Migration & Advisory',
+                'message' => "Hi there,\n\nWe operate a multi-regional logistics platform and are seeking advisory on migrating our core business processes to modern cloud infrastructure. We would like to schedule an introductory discovery session.\n\nBest regards,\nMichael Chen\nOperations Director",
                 'read_at' => null, // Unread
                 'is_connected' => true,
                 'connected_at' => now()->subHour(),
@@ -37,14 +37,14 @@ class SampleContactSeeder extends Seeder
 
             Contact::create([
                 'name' => 'David Miller',
-                'email' => 'david.miller@greenliving.org',
+                'email' => 'david.miller@innovationlab.org',
                 'phone' => '+1 (555) 456-7890',
-                'subject' => 'Partnership Inquiry for Community Clean Energy Project',
-                'message' => "Greetings,\n\nOur non-profit is launching a community solar initiative and we are evaluating technical partners for equipment procurement and system maintenance. Looking forward to discussing potential collaboration.\n\nWarm regards,\nDavid",
+                'subject' => 'Partnership Inquiry for Business Transformation Program',
+                'message' => "Greetings,\n\nOur organization is initiating an enterprise transformation accelerator and we are evaluating advisory partners for strategic execution and change management. Looking forward to discussing potential collaboration.\n\nWarm regards,\nDavid",
                 'read_at' => now()->subDays(1), // Read
                 'is_connected' => true,
                 'connected_at' => now()->subHours(18),
-                'admin_notes' => 'Introductory meeting held. Sent partnership brochure and case studies.',
+                'admin_notes' => 'Introductory meeting held. Sent partnership brochure and service overview.',
                 'created_at' => now()->subDays(1),
             ]);
 
@@ -52,8 +52,8 @@ class SampleContactSeeder extends Seeder
                 'name' => 'Elena Rostova',
                 'email' => 'elena.rostova@techsolutions.io',
                 'phone' => null,
-                'subject' => 'General Inquiry regarding Annual Maintenance Contracts',
-                'message' => "Good morning,\n\nDo you provide preventative maintenance contracts for third-party installed solar inverters? Please let me know your inspection tiers and pricing.\n\nThanks,\nElena",
+                'subject' => 'General Inquiry regarding Annual Advisory Retainer',
+                'message' => "Good morning,\n\nDo you provide ongoing quarterly advisory and operational support retainers for mid-size enterprises? Please provide information on your service tiers and SLA options.\n\nThanks,\nElena",
                 'read_at' => now()->subDays(2), // Read
                 'is_connected' => false,
                 'connected_at' => null,
