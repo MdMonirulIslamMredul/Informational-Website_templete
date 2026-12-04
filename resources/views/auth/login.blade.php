@@ -14,7 +14,7 @@
                                     <img src="{{ asset('storage/' . $settings->logo_path) }}"
                                         alt="{{ $settings->site_name ?? 'Logo' }}" class="mb-3" style="max-height: 80px;">
                                 @endif
-                                <h3 class="mb-0">{{ $settings->site_name ?? config('app.name', 'SolarTech') }}</h3>
+                                <h3 class="mb-0">{{ $settings->site_name ?? config('app.name', 'Demo Company') }}</h3>
                             </div>
 
                             <h3 class="mb-4">Sign In</h3>
