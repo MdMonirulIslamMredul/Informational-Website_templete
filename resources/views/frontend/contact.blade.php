@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Contact Us - SolarTech')
-@section('meta_description', 'Get in touch with SolarTech experts. Request a solar consultation, product inquiries, or emergency technical support.')
+@section('title', 'Contact Us - Demo Company')
+@section('meta_description', 'Get in touch with Demo Company experts. Request a strategic consultation, enterprise solutions inquiry, or executive advisory support.')
 
 @php
     $mapEmbed = $setting?->google_map_embed;
@@ -59,7 +59,7 @@
                     </div>
                     <h1 class="display-5 fw-bold text-white mb-3">Let's Connect &amp; Discuss Your Project</h1>
                     <p class="lead text-white-50 mb-0" style="max-width: 720px;">
-                        Have questions about equipment, customized solar packages, commercial financing, or system maintenance? Our engineering team is ready to assist.
+                        Have questions about enterprise solutions, strategic advisory, corporate packages, or digital integration? Our team is ready to assist.
                     </p>
                 </div>
             </div>
@@ -154,7 +154,7 @@
                                             <i class="bi bi-chat-text-fill"></i>
                                         </span>
                                         <input type="text" name="subject" class="form-control border-start-0 @error('subject') is-invalid @enderror"
-                                            value="{{ old('subject') }}" placeholder="e.g. Solar consultation inquiry">
+                                            value="{{ old('subject') }}" placeholder="e.g. Enterprise consultation inquiry">
                                     </div>
                                 </div>
 

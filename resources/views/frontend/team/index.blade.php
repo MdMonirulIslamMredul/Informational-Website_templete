@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Our Team & Engineering Experts')
-@section('meta_description', 'Meet our certified solar engineers, technical specialists, and visionary leaders at Enerix Solutions dedicated to clean energy and industrial excellence.')
+@section('title', 'Our Team & Leadership')
+@section('meta_description', 'Meet our consultants, enterprise strategists, and visionary leaders at Demo Company dedicated to business excellence.')
 
 @push('styles')
 <style>
@@ -474,8 +474,8 @@
                             <i class="bi bi-lightning-charge-fill"></i>
                         </div>
                         <div>
-                            <div class="stat-title">Solar & Automation</div>
-                            <p class="stat-desc">End-to-end sustainable systems</p>
+                            <div class="stat-title">Strategy & Advisory</div>
+                            <p class="stat-desc">End-to-end enterprise solutions</p>
                         </div>
                     </div>
                 </div>
@@ -661,7 +661,7 @@
                                             </a>
                                         @endif
 
-                                        <a href="{{ route('contact.index') }}" class="team-social-btn" title="Contact via Enerix">
+                                        <a href="{{ route('contact.index') }}" class="team-social-btn" title="Contact via {{ $setting->site_name ?? 'Demo Company' }}">
                                             <i class="bi bi-envelope-fill text-primary"></i>
                                         </a>
                                     </div>
@@ -709,7 +709,7 @@
                             Want to Work with Our Industry Specialists?
                         </h2>
                         <p class="text-white text-opacity-90 mb-4 fs-6">
-                            Whether you are looking to collaborate on a utility-scale solar project, automate industrial workflows, or explore engineering career opportunities, our experts are here to help.
+                            Whether you are looking to collaborate on enterprise transformation, streamline workflows, or explore advisory partnerships, our experts are here to help.
                         </p>
                         <div class="d-flex flex-wrap justify-content-center gap-3">
                             <a href="{{ route('contact.index') }}" class="btn btn-light text-primary fw-bold rounded-pill px-4 py-2 shadow-sm">
