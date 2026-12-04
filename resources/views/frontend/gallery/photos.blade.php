@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Photo Gallery - SolarTech')
-@section('meta_description', 'Explore our comprehensive photo gallery featuring solar installations, renewable energy projects, engineering achievements, and operations.')
+@section('title', 'Photo Gallery - Demo Company')
+@section('meta_description', 'Explore our photo gallery featuring enterprise milestones, strategy summits, and business operations.')
 
 @push('styles')
 <style>
@@ -440,7 +440,7 @@
                     </div>
                     <h1 class="display-5 fw-bold text-white mb-3">Project Photo Gallery</h1>
                     <p class="lead text-white-50 mb-0">
-                        Explore our high-resolution captures of commercial solar installations, engineering achievements, and technical field operations.
+                        Explore our visual showcases of corporate strategy sessions, client milestones, and operational achievements.
                     </p>
                 </div>
                 <div class="col-lg-5 text-lg-end">
@@ -458,7 +458,7 @@
     </section>
 
     {{-- Gallery Grid Section --}}
-    <section class="py-5" style="background: #f8fafc; min-height: 50vh;">
+    <section class="py-5" style="background: var(--surface-alt-color); min-height: 50vh;">
         <div class="container">
             {{-- Toolbar / Counter Header --}}
             <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">

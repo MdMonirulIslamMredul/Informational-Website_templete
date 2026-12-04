@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Video Gallery - SolarTech')
-@section('meta_description', 'Watch our video showcases, clean solar installations, and technical project walkthroughs.')
+@section('title', 'Video Gallery - Demo Company')
+@section('meta_description', 'Watch our video showcases, enterprise overviews, and client project walkthroughs.')
 
 @push('styles')
 <style>
