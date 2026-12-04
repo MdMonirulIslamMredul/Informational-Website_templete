@@ -24,15 +24,15 @@
                 <div class="d-flex align-items-center gap-3 mb-3">
                     @if ($footerSetting?->logo_path)
                         <img src="{{ asset('storage/' . $footerSetting->logo_path) }}"
-                            alt="{{ $footerSetting?->site_name ?? 'SolarTech Services' }} logo"
+                            alt="{{ $footerSetting?->site_name ?? 'Demo Company' }} logo"
                             style="max-height: 50px; width: auto; background: #fff; padding: 6px 10px; border-radius: 10px;">
                     @endif
                     <div>
-                        <h5 class="text-white mb-0 fw-bold">{{ $footerSetting?->site_name ?? 'SolarTech Services' }}</h5>
+                        <h5 class="text-white mb-0 fw-bold">{{ $footerSetting?->site_name ?? 'Demo Company' }}</h5>
                     </div>
                 </div>
                 <p class="small text-secondary mb-3 pe-lg-3 leading-relaxed">
-                    {{ $footerSetting?->about_content ?: ($footerSetting?->company_intro ?? 'Delivering clean solar energy solutions with quality engineering and support.') }}
+                    {{ $footerSetting?->about_content ?: ($footerSetting?->company_intro ?? 'Delivering high-performance business consulting and scalable enterprise solutions.') }}
                 </p>
                 <div class="d-flex flex-column gap-2 small text-secondary">
                     @if ($footerSetting?->contact_address)
@@ -160,7 +160,7 @@
         <hr class="border-secondary border-opacity-25 my-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <p class="small text-secondary mb-0">
-                &copy; {{ date('Y') }} <strong class="text-light">{{ $footerSetting?->site_name ?? 'SolarTech Services' }}</strong>. All rights reserved.
+                &copy; {{ date('Y') }} <strong class="text-light">{{ $footerSetting?->site_name ?? 'Demo Company' }}</strong>. All rights reserved.
             </p>
             <div class="small text-secondary">
                 Empowering sustainable &amp; intelligent clean energy solutions.

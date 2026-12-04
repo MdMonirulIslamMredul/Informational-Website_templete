@@ -9,7 +9,7 @@
             @if ($navSetting?->logo_path)
                 <img src="{{ asset('storage/' . $navSetting->logo_path) }}" alt="Logo" height="34" class="me-2">
             @endif
-            {{ $navSetting->site_name ?? 'SolarTech' }}
+            {{ $navSetting->site_name ?? 'Demo Company' }}
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span
                 class="navbar-toggler-icon"></span></button>
