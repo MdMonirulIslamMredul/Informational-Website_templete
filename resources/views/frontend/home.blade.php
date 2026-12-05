@@ -532,25 +532,25 @@
     @php
         $fallbackSlides = [
             [
-                'title' => 'Future-Ready Solar Energy Solutions',
+                'title' => 'Strategic Enterprise & Business Solutions',
                 'subtitle' =>
-                    'We design, install, and maintain high-performance solar systems for homes and businesses.',
+                    'We design and execute high-impact strategies that help modern organizations scale and succeed.',
                 'image' =>
-                    'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80',
+                    'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
             ],
             [
-                'title' => 'Smart Solar Installations For Every Roof',
+                'title' => 'Accelerate Your Digital & Operational Agility',
                 'subtitle' =>
-                    'From residential rooftops to large commercial sites, we deliver engineered systems built to last.',
+                    'Streamline workflows, modernize systems, and empower your teams with proven consulting methodologies.',
                 'image' =>
-                    'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1600&q=80',
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
             ],
             [
-                'title' => 'Lower Bills, Cleaner Future',
+                'title' => 'Measurable Results, Sustainable Growth',
                 'subtitle' =>
-                    'Switch to reliable renewable power and reduce electricity costs with full support from our experts.',
+                    'Partner with dedicated industry experts committed to driving your long-term success.',
                 'image' =>
-                    'https://images.unsplash.com/photo-1611365892117-00e8f8f7bc9d?auto=format&fit=crop&w=1600&q=80',
+                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80',
             ],
         ];
 
@@ -803,15 +803,14 @@
             <div class="row align-items-center g-4">
                 <div class="col-lg-7" data-aos="fade-right">
                     <h2 class="section-title">Why Choose Us</h2>
-                    <p class="text-secondary mb-0">Expert solar planning, precision installation, and long-term maintenance
-                        to keep your power generation stable year-round.</p>
+                    <p class="text-secondary mb-0">Expert strategic planning, seamless execution, and continuous advisory to keep your business growth steady and resilient.</p>
                 </div>
                 <div class="col-lg-5" data-aos="zoom-in">
                     <div class="card p-4">
                         <ul class="mb-0">
-                            <li>Expert engineers and certified installers</li>
-                            <li>End-to-end project management</li>
-                            <li>Long-term maintenance support</li>
+                            <li>Certified consultants and industry advisors</li>
+                            <li>End-to-end strategic execution</li>
+                            <li>Continuous performance & advisory support</li>
                         </ul>
                     </div>
                 </div>
@@ -1091,60 +1090,46 @@
         if ($partnerList->isEmpty()) {
             $partnerList = collect([
                 (object)[
-                    'name' => 'SMA Solar Technology',
+                    'name' => 'Microsoft',
                     'image' => null,
-                    'website_url' => 'https://www.sma.de/en',
-                    'fallback_icon' => 'bi-sun-fill',
-                    'fallback_color' => '#f59e0b',
+                    'website_url' => 'https://www.microsoft.com',
+                    'fallback_icon' => 'bi-microsoft',
+                    'fallback_color' => '#00a4ef',
                 ],
                 (object)[
-                    'name' => 'Tesla Energy',
+                    'name' => 'Google Cloud',
                     'image' => null,
-                    'website_url' => 'https://www.tesla.com/energy',
-                    'fallback_icon' => 'bi-lightning-charge-fill',
-                    'fallback_color' => '#ef4444',
+                    'website_url' => 'https://cloud.google.com',
+                    'fallback_icon' => 'bi-cloud-check-fill',
+                    'fallback_color' => '#4285f4',
                 ],
                 (object)[
-                    'name' => 'Siemens Renewable',
+                    'name' => 'Amazon Web Services',
                     'image' => null,
-                    'website_url' => 'https://www.siemens.com',
+                    'website_url' => 'https://aws.amazon.com',
+                    'fallback_icon' => 'bi-boxes',
+                    'fallback_color' => '#ff9900',
+                ],
+                (object)[
+                    'name' => 'Oracle',
+                    'image' => null,
+                    'website_url' => 'https://www.oracle.com',
+                    'fallback_icon' => 'bi-database-fill',
+                    'fallback_color' => '#c74634',
+                ],
+                (object)[
+                    'name' => 'IBM',
+                    'image' => null,
+                    'website_url' => 'https://www.ibm.com',
                     'fallback_icon' => 'bi-cpu-fill',
-                    'fallback_color' => '#0d9488',
+                    'fallback_color' => '#0f62fe',
                 ],
                 (object)[
-                    'name' => 'SunPower Systems',
+                    'name' => 'Salesforce',
                     'image' => null,
-                    'website_url' => 'https://us.sunpower.com',
-                    'fallback_icon' => 'bi-brightness-high-fill',
-                    'fallback_color' => '#f97316',
-                ],
-                (object)[
-                    'name' => 'Huawei Smart PV',
-                    'image' => null,
-                    'website_url' => 'https://solar.huawei.com',
-                    'fallback_icon' => 'bi-router-fill',
-                    'fallback_color' => '#dc2626',
-                ],
-                (object)[
-                    'name' => 'Enphase Energy',
-                    'image' => null,
-                    'website_url' => 'https://enphase.com',
-                    'fallback_icon' => 'bi-battery-charging',
-                    'fallback_color' => '#0284c7',
-                ],
-                (object)[
-                    'name' => 'Schneider Electric',
-                    'image' => null,
-                    'website_url' => 'https://www.se.com',
-                    'fallback_icon' => 'bi-gear-wide-connected',
-                    'fallback_color' => '#16a34a',
-                ],
-                (object)[
-                    'name' => 'Canadian Solar',
-                    'image' => null,
-                    'website_url' => 'https://www.canadiansolar.com',
-                    'fallback_icon' => 'bi-globe-americas',
-                    'fallback_color' => '#b91c1c',
+                    'website_url' => 'https://www.salesforce.com',
+                    'fallback_icon' => 'bi-cloud-fill',
+                    'fallback_color' => '#00a1e0',
                 ],
             ]);
         }
@@ -1238,9 +1223,9 @@
     <section class="py-5">
         <div class="container" data-aos="fade-up">
             <div class="card p-4 p-lg-5 text-center">
-                <h3>{{ $setting->cta_title ?? 'Ready to switch to solar?' }}</h3>
+                <h3>{{ $setting->cta_title ?? 'Ready to transform your business?' }}</h3>
                 <p class="text-secondary">
-                    {{ $setting->cta_text ?? 'Talk to our experts and get a customized clean-energy plan.' }}</p>
+                    {{ $setting->cta_text ?? 'Talk to our advisors and discover tailored enterprise solutions.' }}</p>
                 <div>
                     <a href="{{ !empty($setting->cta_button_link) ? $setting->cta_button_link : route('contact.index') }}" class="btn btn-primary px-4 py-2">
                         {{ !empty($setting->cta_button_text) ? $setting->cta_button_text : 'Contact Us' }}
