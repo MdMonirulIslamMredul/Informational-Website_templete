@@ -2,7 +2,11 @@
 
 @section('title', ($blog->meta_title ?: $blog->title) . ' - Blog')
 @section('meta_description', $blog->meta_description ?: ($blog->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($blog->body), 155)))
-@section('meta_keywords', $blog->seo_keywords ?: 'industrial engineering, solar energy, automation, technology')
+@section('meta_keywords', $blog->seo_keywords ?: 'business consulting, enterprise strategy, corporate advisory, digital transformation')
+@section('og_type', 'article')
+@if ($blog->image)
+@section('og_image', asset('storage/' . $blog->image))
+@endif
 
 @push('styles')
 <style>
@@ -526,7 +530,7 @@
                         </span>
 
                         <span class="d-inline-flex align-items-center text-white text-opacity-80 small fw-semibold">
-                            <i class="bi bi-person-circle me-1 text-info"></i> Enerix Editorial Team
+                            <i class="bi bi-person-circle me-1 text-info"></i> {{ $settings->site_name ?? 'Demo Company' }} Editorial Team
                         </span>
 
                         <a href="{{ route('blogs.index') }}" class="ms-auto btn btn-sm btn-outline-light rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-2">
@@ -539,7 +543,7 @@
     </section>
 
     {{-- MAIN ARTICLE & SIDEBAR SECTION --}}
-    <section class="py-5" style="background-color: #f8fafc;">
+    <section class="py-5" style="background-color: var(--surface-alt-color);">
         <div class="container">
             <div class="row g-4 g-lg-5">
 
@@ -770,7 +774,7 @@
                         </div>
                         <h4 class="fw-bold mb-2 text-white">Need Engineering Solutions?</h4>
                         <p class="small text-white text-opacity-80 mb-4">
-                            Connect with Enerix Solutions experts for solar power, industrial machinery, and automation consultations.
+                            Connect with {{ $settings->site_name ?? 'Demo Company' }} experts for strategic advisory, corporate solutions, and business transformation consultations.
                         </p>
                         <a href="{{ route('contact.index') }}" class="btn btn-light text-primary fw-bold rounded-pill w-100 py-2 shadow-sm">
                             <i class="bi bi-chat-dots me-1"></i> Request a Consultation
