@@ -4,9 +4,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', $settings?->meta_title ?? 'Solar Website Template')</title>
-    <meta name="description" content="@yield('meta_description', $settings?->meta_description ?? 'Solar service website template built with Laravel')">
-    <meta name="keywords" content="@yield('meta_keywords', $settings?->seo_keywords ?? 'solar, renewable, laravel template')">
+    <title>@yield('title', $settings?->meta_title ?? 'Demo Company - Corporate Website Template')</title>
+    <meta name="description" content="@yield('meta_description', $settings?->meta_description ?? 'Professional business and corporate website template built with Laravel')">
+    <meta name="keywords" content="@yield('meta_keywords', $settings?->seo_keywords ?? 'demo company, corporate, business, laravel template')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', $settings?->meta_title ?? ($settings?->site_name ?? 'Demo Company'))">
+    <meta property="og:description" content="@yield('meta_description', $settings?->meta_description ?? 'Professional business and corporate website template built with Laravel')">
+    <meta property="og:image" content="@yield('og_image', $settings?->logo_path ? asset('storage/' . $settings->logo_path) : asset('favicon.ico'))">
+    <meta property="og:site_name" content="{{ $settings?->site_name ?? 'Demo Company' }}">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:title" content="@yield('title', $settings?->meta_title ?? ($settings?->site_name ?? 'Demo Company'))">
+    <meta name="twitter:description" content="@yield('meta_description', $settings?->meta_description ?? 'Professional business and corporate website template built with Laravel')">
+    <meta name="twitter:image" content="@yield('og_image', $settings?->logo_path ? asset('storage/' . $settings->logo_path) : asset('favicon.ico'))">
+
+    <!-- Schema.org Organization Structured Data (JSON-LD) -->
+    @php
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Corporation',
+            'name' => $settings?->site_name ?? 'Demo Company',
+            'url' => url('/'),
+        ];
+        if ($settings?->logo_path) {
+            $orgSchema['logo'] = asset('storage/' . $settings->logo_path);
+        }
+        if ($settings?->contact_phone || $settings?->contact_email) {
+            $orgSchema['contactPoint'] = [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer service',
+            ];
+            if ($settings?->contact_phone) {
+                $orgSchema['contactPoint']['telephone'] = $settings->contact_phone;
+            }
+            if ($settings?->contact_email) {
+                $orgSchema['contactPoint']['email'] = $settings->contact_email;
+            }
+        }
+        if (!empty($settings?->social_links) && is_array($settings->social_links)) {
+            $orgSchema['sameAs'] = array_values(array_filter($settings->social_links));
+        }
+        if ($settings?->contact_address) {
+            $orgSchema['address'] = [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $settings->contact_address,
+            ];
+        }
+    @endphp
+    <script type="application/ld+json">
+    {!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -57,9 +111,9 @@
             color-scheme: dark;
         }
 
-        html[data-theme='dark'] body,
-        html[data-theme='dark'] body * {
-            color: #e5e7eb !important;
+        html[data-theme='dark'] body {
+            color: #cbd5e1;
+            background: var(--page-gradient);
         }
 
         html[data-theme='dark'] h1,
@@ -67,26 +121,21 @@
         html[data-theme='dark'] h3,
         html[data-theme='dark'] h4,
         html[data-theme='dark'] h5,
-        html[data-theme='dark'] h6,
-        html[data-theme='dark'] p,
-        html[data-theme='dark'] li,
-        html[data-theme='dark'] label,
-        html[data-theme='dark'] small,
-        html[data-theme='dark'] strong,
-        html[data-theme='dark'] span,
-        html[data-theme='dark'] td,
-        html[data-theme='dark'] th,
-        html[data-theme='dark'] dt,
-        html[data-theme='dark'] dd,
-        html[data-theme='dark'] .form-text,
-        html[data-theme='dark'] .breadcrumb-item,
-        html[data-theme='dark'] .page-link {
-            color: #e5e7eb !important;
+        html[data-theme='dark'] h6 {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .text-dark:not(.bg-warning) {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .badge.bg-warning.text-dark {
+            color: #0f172a !important;
         }
 
         html[data-theme='dark'] .text-secondary,
         html[data-theme='dark'] .text-muted {
-            color: #cbd5e1 !important;
+            color: #94a3b8 !important;
         }
 
         html[data-theme='dark'] .bg-white,
@@ -99,6 +148,18 @@
         html[data-theme='dark'] .accordion-item,
         html[data-theme='dark'] .card,
         html[data-theme='dark'] .card-body,
+        html[data-theme='dark'] .product-card,
+        html[data-theme='dark'] .product-card-body,
+        html[data-theme='dark'] .product-detail-card,
+        html[data-theme='dark'] .filter-card,
+        html[data-theme='dark'] .related-card,
+        html[data-theme='dark'] .service-card,
+        html[data-theme='dark'] .service-detail-card,
+        html[data-theme='dark'] .sidebar-widget,
+        html[data-theme='dark'] .blog-card,
+        html[data-theme='dark'] .blog-detail-card,
+        html[data-theme='dark'] .sidebar-card,
+        html[data-theme='dark'] .trust-ribbon,
         html[data-theme='dark'] .border,
         html[data-theme='dark'] .border-0.shadow-sm,
         html[data-theme='dark'] .alert-light,
@@ -113,7 +174,7 @@
         html[data-theme='dark'] .form-select,
         html[data-theme='dark'] .input-group-text {
             background-color: var(--surface-color) !important;
-            color: #e5e7eb !important;
+            color: #e2e8f0 !important;
             border-color: var(--border-color) !important;
         }
 
@@ -122,6 +183,291 @@
         html[data-theme='dark'] .bg-light,
         html[data-theme='dark'] .table> :not(caption)>*>* {
             background-color: var(--surface-alt-color) !important;
+        }
+
+        /* Thumbs and Media background in dark mode */
+        html[data-theme='dark'] .product-thumb,
+        html[data-theme='dark'] .service-media,
+        html[data-theme='dark'] .blog-thumb,
+        html[data-theme='dark'] .product-main-img-box,
+        html[data-theme='dark'] .service-main-img-box,
+        html[data-theme='dark'] .blog-featured-media-wrapper {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        /* Filter Pills & Nav Badges */
+        html[data-theme='dark'] .cat-pill,
+        html[data-theme='dark'] .subcat-pill,
+        html[data-theme='dark'] .archive-pill,
+        html[data-theme='dark'] .service-pill,
+        html[data-theme='dark'] .share-pill {
+            background-color: var(--surface-color) !important;
+            color: #cbd5e1 !important;
+            border-color: var(--border-color) !important;
+            box-shadow: none !important;
+        }
+
+        html[data-theme='dark'] .cat-pill:hover,
+        html[data-theme='dark'] .subcat-pill:hover,
+        html[data-theme='dark'] .archive-pill:hover,
+        html[data-theme='dark'] .service-pill:hover {
+            background-color: #1e293b !important;
+            color: #38bdf8 !important;
+            border-color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .cat-pill.active,
+        html[data-theme='dark'] .subcat-pill.active,
+        html[data-theme='dark'] .archive-pill.active,
+        html[data-theme='dark'] .service-pill.active {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
+        }
+
+        html[data-theme='dark'] .cat-pill .pill-badge,
+        html[data-theme='dark'] .archive-pill .pill-badge,
+        html[data-theme='dark'] .filter-count-badge {
+            background-color: #1e293b !important;
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme='dark'] .cat-pill.active .pill-badge,
+        html[data-theme='dark'] .archive-pill.active .pill-badge {
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+        }
+
+        /* Filter Sidebar */
+        html[data-theme='dark'] .filter-section-title {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .filter-cat-tree-link,
+        html[data-theme='dark'] .filter-subcat-link,
+        html[data-theme='dark'] .price-option-label {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .filter-cat-tree-link:hover,
+        html[data-theme='dark'] .filter-subcat-link:hover,
+        html[data-theme='dark'] .price-option-label:hover {
+            background-color: #1e293b !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .filter-cat-tree-link.active,
+        html[data-theme='dark'] .filter-subcat-link.active,
+        html[data-theme='dark'] .price-option-label.active {
+            background-color: rgba(2, 132, 199, 0.18) !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .applied-chip {
+            background-color: rgba(2, 132, 199, 0.18) !important;
+            color: #38bdf8 !important;
+            border-color: rgba(2, 132, 199, 0.35) !important;
+        }
+
+        /* Card titles & descriptions */
+        html[data-theme='dark'] .product-title,
+        html[data-theme='dark'] .service-title,
+        html[data-theme='dark'] .blog-title {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .product-title:hover,
+        html[data-theme='dark'] .service-title:hover,
+        html[data-theme='dark'] .blog-title:hover {
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .product-desc,
+        html[data-theme='dark'] .service-excerpt,
+        html[data-theme='dark'] .blog-excerpt,
+        html[data-theme='dark'] .trust-subtitle {
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme='dark'] .product-card-footer,
+        html[data-theme='dark'] .service-card-footer,
+        html[data-theme='dark'] .blog-footer,
+        html[data-theme='dark'] .spec-item {
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .badge-thumb-cat {
+            background: rgba(15, 23, 42, 0.88) !important;
+            color: #f8fafc !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .date-badge-pill {
+            background: #1e293b !important;
+            color: #f8fafc !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: none !important;
+        }
+
+        /* Detail page specifics */
+        html[data-theme='dark'] .price-box-detail {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+            border-color: rgba(56, 189, 248, 0.28) !important;
+        }
+
+        html[data-theme='dark'] .deliverable-card,
+        html[data-theme='dark'] .author-card,
+        html[data-theme='dark'] .step-card,
+        html[data-theme='dark'] .article-body-card,
+        html[data-theme='dark'] .article-nav-card {
+            background-color: var(--surface-color) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .article-lead-callout {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.15) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+            color: #7dd3fc !important;
+            border-left-color: #0284c7 !important;
+        }
+
+        html[data-theme='dark'] .article-content,
+        html[data-theme='dark'] .article-content p,
+        html[data-theme='dark'] .article-content li {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .article-content h1,
+        html[data-theme='dark'] .article-content h2,
+        html[data-theme='dark'] .article-content h3,
+        html[data-theme='dark'] .article-content h4,
+        html[data-theme='dark'] .article-content h5,
+        html[data-theme='dark'] .article-content h6 {
+            color: #f8fafc !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .article-content blockquote {
+            background-color: var(--surface-alt-color) !important;
+            color: #94a3b8 !important;
+            border-left-color: #0284c7 !important;
+        }
+
+        html[data-theme='dark'] .article-content table th,
+        html[data-theme='dark'] .article-content table td {
+            border-color: var(--border-color) !important;
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .article-content table th {
+            background-color: var(--surface-alt-color) !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .article-tag-pill {
+            background-color: #1e293b !important;
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .article-tag-pill:hover {
+            background-color: rgba(2, 132, 199, 0.25) !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .article-nav-card:hover {
+            background-color: #1e293b !important;
+            border-color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .article-nav-title {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .article-nav-date,
+        html[data-theme='dark'] .recent-post-date {
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme='dark'] .recent-post-item {
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .recent-post-thumb {
+            background-color: #1e293b !important;
+        }
+
+        html[data-theme='dark'] .recent-post-title {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .recent-post-item:hover .recent-post-title {
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .archive-list-link {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .archive-list-link:hover {
+            background-color: #1e293b !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .archive-list-link.active {
+            background-color: rgba(2, 132, 199, 0.18) !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .archive-count-badge {
+            background-color: #1e293b !important;
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme='dark'] .featured-cal-info {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .featured-cal-info strong {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .spec-label {
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme='dark'] .spec-value {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .sidebar-widget-title {
+            color: #f8fafc !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme='dark'] .deliverable-card:hover {
+            background-color: var(--surface-color) !important;
+            border-color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .trust-icon,
+        html[data-theme='dark'] .deliverable-icon {
+            background: rgba(2, 132, 199, 0.18) !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .blog-article-content,
+        html[data-theme='dark'] .blog-article-content p,
+        html[data-theme='dark'] .blog-article-content li {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] .blog-article-content h1,
+        html[data-theme='dark'] .blog-article-content h2,
+        html[data-theme='dark'] .blog-article-content h3,
+        html[data-theme='dark'] .blog-article-content h4,
+        html[data-theme='dark'] .blog-article-content h5,
+        html[data-theme='dark'] .blog-article-content h6 {
+            color: #f8fafc !important;
         }
 
         html[data-theme='dark'] .navbar,
@@ -211,12 +557,65 @@
             border-bottom-color: var(--border-color);
         }
 
-        html[data-theme='dark'] .navbar.navbar-home-overlay.navbar-scrolled .navbar-toggler {
-            border-color: rgba(255, 255, 255, 0.18);
+        /* Dark mode navbar brand & navigation links: pure white */
+        html[data-theme='dark'] .navbar .navbar-brand,
+        html[data-theme='dark'] .navbar .nav-link,
+        html[data-theme='dark'] .navbar.navbar-scrolled .navbar-brand,
+        html[data-theme='dark'] .navbar.navbar-scrolled .nav-link,
+        html[data-bs-theme='dark'] .navbar .navbar-brand,
+        html[data-bs-theme='dark'] .navbar .nav-link,
+        html[data-bs-theme='dark'] .navbar.navbar-scrolled .navbar-brand,
+        html[data-bs-theme='dark'] .navbar.navbar-scrolled .nav-link {
+            color: #ffffff !important;
+            text-shadow: none;
         }
 
+        html[data-theme='dark'] .navbar .nav-link:hover,
+        html[data-theme='dark'] .navbar .nav-link:focus,
+        html[data-theme='dark'] .navbar.navbar-scrolled .nav-link:hover,
+        html[data-theme='dark'] .navbar.navbar-scrolled .nav-link:focus,
+        html[data-bs-theme='dark'] .navbar .nav-link:hover,
+        html[data-bs-theme='dark'] .navbar .nav-link:focus,
+        html[data-bs-theme='dark'] .navbar.navbar-scrolled .nav-link:hover,
+        html[data-bs-theme='dark'] .navbar.navbar-scrolled .nav-link:focus {
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .navbar .nav-link.active,
+        html[data-theme='dark'] .navbar.navbar-scrolled .nav-link.active,
+        html[data-bs-theme='dark'] .navbar .nav-link.active,
+        html[data-bs-theme='dark'] .navbar.navbar-scrolled .nav-link.active {
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .navbar .dropdown-menu,
+        html[data-bs-theme='dark'] .navbar .dropdown-menu {
+            background-color: #0f172a !important;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        html[data-theme='dark'] .navbar .dropdown-item,
+        html[data-bs-theme='dark'] .navbar .dropdown-item {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .navbar .dropdown-item:hover,
+        html[data-theme='dark'] .navbar .dropdown-item:focus,
+        html[data-bs-theme='dark'] .navbar .dropdown-item:hover,
+        html[data-bs-theme='dark'] .navbar .dropdown-item:focus {
+            background-color: #1e293b !important;
+            color: #38bdf8 !important;
+        }
+
+        html[data-theme='dark'] .navbar .navbar-toggler,
+        html[data-theme='dark'] .navbar.navbar-home-overlay.navbar-scrolled .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.25) !important;
+        }
+
+        html[data-theme='dark'] .navbar .navbar-toggler-icon,
         html[data-theme='dark'] .navbar.navbar-home-overlay.navbar-scrolled .navbar-toggler-icon {
-            filter: invert(1) brightness(200%);
+            filter: invert(1) brightness(200%) !important;
         }
 
         html[data-theme='dark'] .navbar.navbar-home-overlay.navbar-scrolled .navbar-collapse.show {
