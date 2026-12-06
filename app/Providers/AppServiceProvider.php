@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Blog;
 use App\Models\Contact;
+use App\Models\Product;
+use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -25,6 +29,27 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        // Auto-invalidate sitemap cache on content changes
+        Product::saved(fn () => Cache::forget('sitemap_xml'));
+        Product::deleted(fn () => Cache::forget('sitemap_xml'));
+        Service::saved(fn () => Cache::forget('sitemap_xml'));
+        Service::deleted(fn () => Cache::forget('sitemap_xml'));
+        Blog::saved(fn () => Cache::forget('sitemap_xml'));
+        Blog::deleted(fn () => Cache::forget('sitemap_xml'));
+
+        if (
+            !$this->app->runningInConsole() && (
+                env('FORCE_HTTPS', false) ||
+                ($this->app->bound('request') && (
+                    request()->server('HTTP_X_FORWARDED_PROTO') === 'https' ||
+                    request()->header('X-Forwarded-Proto') === 'https'
+                )) ||
+                (app()->environment('production') && !app()->isLocal() && !str_contains((string) config('app.url'), 'localhost'))
+            )
+        ) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
 
         View::composer('*', function ($view) {
             static $cachedSettings = null;
