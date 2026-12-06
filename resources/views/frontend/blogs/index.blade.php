@@ -428,7 +428,7 @@
     </section>
 
     {{-- MAIN BLOG CONTENT SECTION --}}
-    <section class="py-5" style="background: #f8fafc;">
+    <section class="py-5" style="background: var(--surface-alt-color);">
         <div class="container">
             <div class="row g-4">
 
